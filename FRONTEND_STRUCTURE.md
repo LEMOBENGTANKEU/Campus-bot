@@ -6,6 +6,15 @@ Documents liés : `FRONTEND_ROADMAP.md` (features), `FEATURE_ASSIGNMENT.md` (ré
 
 ---
 
+## 0. Démarrage pour les développeurs
+
+1. Lire `FRONTEND_ROADMAP.md` pour les jalons et les critères de feature.
+2. Lire `FEATURE_ASSIGNMENT.md` pour la branche, l'exclusivité de fichiers et l'ordre G0/G1/G2.
+3. Partir de `SHARED_TYPES.ts` puis travailler en mode mock avec `MOCK_DATA.md`.
+4. Ne modifier aucun fichier partagé après G0 ; toute évolution passe par une petite PR commune relue par les deux développeurs.
+
+---
+
 ## 1. Principes d'architecture
 
 1. **Fondation minimale, puis features indépendantes.** La fondation F0 crée *tous* les fichiers partagés et *tous* les fichiers de routes une fois pour toutes. Après la porte G0, chaque développeur n'édite que les dossiers de ses features : plus aucun fichier commun n'est modifié, donc aucun conflit de fusion structurel.
