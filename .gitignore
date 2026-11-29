@@ -1,0 +1,23 @@
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.sqlite3
+backend/**/.pytest_cache/
+
+# Environment
+.env
+.env.local
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Expo
+.expo/
+frontend/.expo/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
