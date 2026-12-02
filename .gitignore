@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Django
+*.sqlite3
+db.sqlite3
+staticfiles/
+
+# Variables d'environnement — ne JAMAIS committer .env
+.env
+.env.local
+.env.*.local
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Builds
+build/
+dist/
+*.egg-info
