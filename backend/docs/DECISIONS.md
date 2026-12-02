@@ -79,9 +79,12 @@ dans l'environnement. Ne jamais copier la clé dans ce journal.
 | Date UTC | Commit | Modèle embedding | Dimension attendue / observée | Modèle génération | Génération non vide | Latence (ms) | Verdict |
 |---|---|---|---|---|---|---:|---|
 | À renseigner après exécution | À renseigner | `text-embedding-004` | 768 / à mesurer | `gemini-1.5-flash` | À mesurer | À mesurer | En attente |
+<<<<<<< HEAD
 
 #### Relevé par exécution
 
 | Date UTC | Commit | Clé présente (oui/non, jamais la valeur) | Embedding réussi | Dimension | Génération réussie | Latence totale (ms) | Erreur / note |
 |---|---|---|---|---:|---|---:|---|
 | À renseigner après exécution | À renseigner | À renseigner | À renseigner | À renseigner | À renseigner | À renseigner | À renseigner |
+=======
+>>>>>>> origin/Backend
