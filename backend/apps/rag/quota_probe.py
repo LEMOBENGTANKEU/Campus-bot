@@ -129,7 +129,7 @@ def main() -> int:
 
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
-        print("✗ GEMINI_API_KEY absente. Définissez-la puis relancez.")
+        print("ERROR: GEMINI_API_KEY is missing. Set it and retry.")
         return 2
 
     import google.generativeai as genai  # import différé
@@ -171,9 +171,9 @@ def main() -> int:
             print(f"  taux succès : {r.success_rate:.1%}")
             print(f"  latence p50 : {r.p50_ms:.0f} ms   p95 : {r.p95_ms:.0f} ms")
         any_quota = any(r.quota_hits for r in results)
-        print("\nConclusion :", "⚠ QUOTA ATTEINT — réduire les lots d'ingestion (Plan B)."
+        print("\nConclusion :", "QUOTA REACHED - reduce ingestion batches (Plan B)."
                               if any_quota
-                              else "✓ aucun quota atteint ; volumes conformes.")
+                              else "No quota reached; request volume is within target.")
     return 0
 
 
