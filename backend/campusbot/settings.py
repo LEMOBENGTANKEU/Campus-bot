@@ -20,7 +20,7 @@ environ.Env.read_env()  # lit .env si présent
 # -------------------------------------------------------------------
 # 1. Django core
 # -------------------------------------------------------------------
-SECRET_KEY = env("DJANGO_SECRET_KEY")
+SECRET_KEY = env("DJANGO_SECRET_KEY", default="dev-secret-key-change-in-production")
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
