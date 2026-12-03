@@ -1,0 +1,2 @@
+/* History hooks – placeholder */
+export {}

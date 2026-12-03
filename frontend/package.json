@@ -20,7 +20,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck"
+    "check": "npm run typecheck",
+    "lint": "eslint . --ext .ts,.tsx",
+    "test": "jest"
   },
   "private": true
 }
