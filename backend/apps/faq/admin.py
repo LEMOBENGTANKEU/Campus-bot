@@ -1,3 +1,11 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Category
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'icon', 'position', 'created_at', 'updated_at')
+    list_editable = ('icon', 'position')
+    ordering = ('position', 'name')
+    search_fields = ('name',)
