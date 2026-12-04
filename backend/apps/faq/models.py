@@ -80,3 +80,100 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Faq(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name='faqs',
+        db_column='category_id',
+    )
+    question = models.CharField(
+        max_length=300,
+        unique=True,
+        validators=[
+            MinLengthValidator(3),
+            MaxLengthValidator(300),
+        ],
+    )
+    answer = models.TextField(
+        validators=[
+            MinLengthValidator(15),
+            MaxLengthValidator(5000),
+        ],
+    )
+    is_published = models.BooleanField(default=True)
+    view_count = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'faqs'
+        ordering = ('-updated_at',)
+        constraints = [
+            UniqueConstraint(
+                Lower('question'),
+                name='faqs_question_ci_unique',
+            ),
+            models.CheckConstraint(
+                check=models.Q(question__regex=r'^.{3,300}$'),
+                name='faqs_question_length',
+            ),
+            models.CheckConstraint(
+                check=models.Q(answer__regex=r'^.{15,5000}$'),
+                name='faqs_answer_length',
+            ),
+            models.CheckConstraint(
+                check=models.Q(view_count__gte=0),
+                name='faqs_view_count_positive',
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=['category'],
+                name='faqs_category_idx',
+            ),
+            models.Index(
+                fields=['-updated_at'],
+                name='faqs_published_updated_idx',
+                condition=models.Q(is_published=True),
+            ),
+            models.Index(
+                fields=['-view_count'],
+                name='faqs_published_views_idx',
+                condition=models.Q(is_published=True),
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.question:
+            self.question = ' '.join(self.question.split())
+            if len(self.question) < 3:
+                raise ValidationError({
+                    'question': 'La question doit contenir au moins 3 caractères.',
+                })
+        if self.answer:
+            self.answer = self.answer.strip()
+            if not 15 <= len(self.answer) <= 5000:
+                raise ValidationError({
+                    'answer': 'La réponse doit contenir entre 15 et 5000 caractères.',
+                })
+
+    def save(self, *args, **kwargs):
+        if self.question:
+            self.question = ' '.join(self.question.split())
+        if self.answer:
+            self.answer = self.answer.strip()
+        super().save(*args, **kwargs)
+
+    def increment_view_count(self):
+        type(self).objects.filter(pk=self.pk).update(
+            view_count=models.F('view_count') + 1
+        )
+        self.refresh_from_db(fields=['view_count'])
+
+    def __str__(self):
+        return self.question
