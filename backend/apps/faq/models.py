@@ -215,3 +215,80 @@ class FaqFeedback(models.Model):
     def __str__(self):
         feedback = 'utile' if self.is_helpful else 'inutile'
         return f'{self.user_id} - {self.faq_id}: {feedback}'
+
+
+class AcademicEvent(models.Model):
+    class Icon(models.TextChoices):
+        FILE = 'file', 'Fichier'
+        CARD = 'card', 'Carte'
+        CALENDAR = 'cal', 'Calendrier'
+        AWARD = 'award', 'Récompense'
+        BUILDING = 'bld', 'Bâtiment'
+        GRID = 'grid', 'Grille'
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    title = models.CharField(
+        max_length=150,
+        validators=[
+            MinLengthValidator(3),
+            MaxLengthValidator(150),
+        ],
+    )
+    start_date = models.DateField()
+    end_date = models.DateField(blank=True, null=True)
+    icon = models.CharField(
+        max_length=10,
+        choices=Icon.choices,
+        default=Icon.CALENDAR,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'academic_events'
+        ordering = ('start_date', 'title')
+        constraints = [
+            models.CheckConstraint(
+                check=models.Q(title__regex=r'^.{3,150}$'),
+                name='academic_events_title_length',
+            ),
+            models.CheckConstraint(
+                check=models.Q(
+                    icon__in=['file', 'card', 'cal', 'award', 'bld', 'grid']
+                ),
+                name='academic_events_icon_valid',
+            ),
+            models.CheckConstraint(
+                check=(
+                    models.Q(end_date__isnull=True)
+                    | models.Q(end_date__gte=models.F('start_date'))
+                ),
+                name='academic_events_end_date_valid',
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=['start_date', 'end_date'],
+                name='academic_events_dates_idx',
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.title:
+            self.title = ' '.join(self.title.split())
+            if len(self.title) < 3:
+                raise ValidationError({
+                    'title': "Le titre doit contenir au moins 3 caracteres.",
+                })
+        if self.end_date and self.start_date and self.end_date < self.start_date:
+            raise ValidationError({
+                'end_date': 'La date de fin doit etre posterieure ou egale a la date de debut.',
+            })
+
+    def save(self, *args, **kwargs):
+        if self.title:
+            self.title = ' '.join(self.title.split())
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title

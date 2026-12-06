@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Faq, FaqFeedback
+from .models import AcademicEvent, Category, Faq, FaqFeedback
 
 
 @admin.register(Category)
@@ -34,3 +34,12 @@ class FaqFeedbackAdmin(admin.ModelAdmin):
     search_fields = ('faq__question', 'user__email', 'user__matricule')
     ordering = ('-updated_at',)
     readonly_fields = ('created_at', 'updated_at')
+
+
+@admin.register(AcademicEvent)
+class AcademicEventAdmin(admin.ModelAdmin):
+    list_display = ('title', 'start_date', 'end_date', 'icon', 'created_at')
+    list_filter = ('icon',)
+    search_fields = ('title',)
+    ordering = ('start_date', 'title')
+    readonly_fields = ('created_at',)
