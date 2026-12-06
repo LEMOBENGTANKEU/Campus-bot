@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Faq
+from .models import Category, Faq, FaqFeedback
 
 
 @admin.register(Category)
@@ -25,3 +25,12 @@ class FaqAdmin(admin.ModelAdmin):
     search_fields = ('question', 'answer')
     ordering = ('-updated_at',)
     readonly_fields = ('view_count', 'created_at', 'updated_at')
+
+
+@admin.register(FaqFeedback)
+class FaqFeedbackAdmin(admin.ModelAdmin):
+    list_display = ('faq', 'user', 'is_helpful', 'created_at', 'updated_at')
+    list_filter = ('is_helpful',)
+    search_fields = ('faq__question', 'user__email', 'user__matricule')
+    ordering = ('-updated_at',)
+    readonly_fields = ('created_at', 'updated_at')

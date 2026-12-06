@@ -177,3 +177,41 @@ class Faq(models.Model):
 
     def __str__(self):
         return self.question
+
+
+class FaqFeedback(models.Model):
+    faq = models.ForeignKey(
+        Faq,
+        on_delete=models.CASCADE,
+        related_name='feedback',
+        db_column='faq_id',
+    )
+    user = models.ForeignKey(
+        'authentication.User',
+        on_delete=models.CASCADE,
+        related_name='faq_feedback',
+        db_column='user_id',
+    )
+    is_helpful = models.BooleanField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'faq_feedback'
+        ordering = ('-updated_at',)
+        constraints = [
+            UniqueConstraint(
+                fields=['faq', 'user'],
+                name='faq_feedback_faq_user_unique',
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=['faq', 'is_helpful'],
+                name='faq_feedback_faq_help_idx',
+            ),
+        ]
+
+    def __str__(self):
+        feedback = 'utile' if self.is_helpful else 'inutile'
+        return f'{self.user_id} - {self.faq_id}: {feedback}'
