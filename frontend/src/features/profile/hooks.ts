@@ -1,0 +1,2 @@
+/* Profile hooks – placeholder */
+export {}

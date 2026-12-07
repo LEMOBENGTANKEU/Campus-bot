@@ -26,7 +26,7 @@ Avant G0, aucune feature n'est démarrée.
 
 **Livrable** : appels mock/live possibles, session mock, React Query configuré, aucune feature métier.
 
-### Dev B — branche `foundation/f0-b-ui-navigation`
+### Dev A — branche `foundation/f0-b-ui-navigation`
 - Configurer expo-router et tous les layouts/routes.
 - Créer `shared/theme`, `shared/ui`, validateurs, formatage et chaînes d'erreur.
 - Ajouter les écrans placeholder requis par la navigation.

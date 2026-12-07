@@ -1,0 +1,48 @@
+/* Core authentication types for CampusBot */
+
+/** User interface from the API */
+export interface User {
+  id: string;
+  email: string;
+  matricule: string;
+  full_name: string;
+  program: string;
+  study_level?: string;
+  language?: 'fr' | 'en';
+  theme?: 'system' | 'light' | 'dark';
+  notifications_enabled?: boolean;
+  is_active: boolean;
+  role: 'admin' | 'student' | 'staff';
+  created_at: string;
+  updated_at: string;
+}
+
+/** Authentication state */
+export interface AuthState {
+  user: User | null;
+  isLoading: boolean;
+  error: string | null;
+  token: string | null;
+}
+
+/** Login credentials */
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+/** Registration data */
+export interface RegisterData {
+  email: string;
+  matricule: string;
+  full_name: string;
+  program: string;
+  study_level?: string;
+  password: string;
+}
+
+/** Token refresh response */
+export interface TokenRefreshResponse {
+  access: string;
+  refresh: string;
+}
