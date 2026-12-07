@@ -1,4 +1,3 @@
 /** Auth feature public API */
-export {}
 
-/
+export {};

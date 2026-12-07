@@ -16,7 +16,7 @@ export function getApiBaseUrl(): string {
 
 /** Check if we're in mock mode */
 export function isMockMode(): boolean {
-  return process.env.EXPO_PUBLIC_API_MODE === 'mock';
+  return process.env.EXPO_PUBLIC_API_MODE !== 'live';
 }
 
 /** Check if we're in live mode */

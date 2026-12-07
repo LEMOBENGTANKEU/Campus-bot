@@ -1,37 +1,23 @@
 /* Render function for tests with React Query providers */
 
-import { ReactQueryProvider } from '@tanstack/react-query';
-import { QueryClient } from '@tanstack/react-query';
-import { apiClient } from '@/core/api/client';
+import { createElement, type ReactNode } from 'react';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from '@/core/api/query-client';
 
-/** Create a query client with the apiClient configured */
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 2,
-      retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
-    },
-    mutations: {
-      retry: false,
-    },
-  },
-});
+export { queryClient };
 
-/** Render component with React Query provider and apiClient */
-export function renderWithProviders(ui: any) {
-  return (
-    <ReactQueryProvider client={queryClient}>
-      {ui}
-    </ReactQueryProvider>
+export function renderWithProviders(ui: ReactNode) {
+  return createElement(
+    QueryClientProvider,
+    { client: queryClient },
+    ui,
   );
 }
 
-/** Render component with mock mode */
-export function renderWithMocks(ui: any) {
-  // Set mock mode for apiClient
-  return (
-    <ReactQueryProvider client={queryClient}>
-      {ui}
-    </ReactQueryProvider>
+export function renderWithMocks(ui: ReactNode) {
+  return createElement(
+    QueryClientProvider,
+    { client: queryClient },
+    ui,
   );
 }

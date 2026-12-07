@@ -4,7 +4,8 @@
 export interface MockHandler {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE';
   path: string;
-  response: any;
+  response: unknown | ((body?: unknown) => unknown);
+  status?: number;
   delay?: number; // optional delay in ms
 }
 
