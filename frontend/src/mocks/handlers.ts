@@ -9,5 +9,7 @@ export interface MockHandler {
   delay?: number; // optional delay in ms
 }
 
-/** All mock handlers exported for the engine */
-export const handlers: MockHandler[] = [];
+/** All mock handlers exported for the engine — agrège les handlers de chaque feature */
+import { handlers as authHandlers } from '@/features/auth/mock';
+
+export const handlers: MockHandler[] = [...authHandlers];
