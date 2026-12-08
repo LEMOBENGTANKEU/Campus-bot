@@ -1,22 +1,24 @@
-/* Auth API calls */
+/* Auth API calls — conforme API_CONTRACT.md §6.1 */
 import { apiClient } from '@/core/api/client';
+import type {
+  LoginRequest,
+  RegisterRequest,
+  RefreshRequest,
+  AuthResponse,
+} from '@/shared/types/api';
 
 export const authApi = {
-  login: (email: string, password: string) =>
-    apiClient.post('/auth/login/', { email, password }),
+  login: (data: LoginRequest) => apiClient.post<AuthResponse>('/auth/login/', data),
 
-  register: (userData: {
-    email: string;
-    matricule: string;
-    full_name: string;
-    program: string;
-    study_level?: string;
-    password: string;
-  }) => apiClient.post('/auth/register/', userData),
+  register: (data: RegisterRequest) =>
+    apiClient.post<AuthResponse>('/auth/register/', data),
 
-  refreshToken: (refreshToken: string) =>
-    apiClient.post('/auth/token/refresh/', { refresh: refreshToken }),
+  refreshToken: (data: RefreshRequest) =>
+    apiClient.post<{ access: string; refresh: string; expires_in: number }>(
+      '/auth/token/refresh/',
+      data,
+    ),
 
-  logout: (refreshToken: string) =>
-    apiClient.post('/auth/logout/', { refresh: refreshToken }),
+  logout: (data: RefreshRequest) =>
+    apiClient.post('/auth/logout/', data),
 };
