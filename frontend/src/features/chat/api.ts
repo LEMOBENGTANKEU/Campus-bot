@@ -10,4 +10,8 @@ export const chatApi = {
   getConversation: (id: string) => apiClient.get(`/conversations/${id}/`),
 
   deleteConversations: () => apiClient.delete('/conversations/'),
+
+  // New: ask a question (synchronous, single call guarantee)
+  ask: (content: string, conversationId?: string) =>
+    apiClient.post('/chat/ask/', { conversation_id: conversationId, content }),
 };
